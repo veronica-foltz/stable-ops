@@ -1,7 +1,7 @@
 import os
 from passlib.context import CryptContext
 
-from jose import jwt
+from jose import jwt, JWTError
 from datetime import datetime, timedelta
 
 from fastapi import HTTPException, Depends
@@ -21,10 +21,13 @@ def hash_password(password: str):
 def verify_password(plain_password: str, hashed_password: str):
     return pwd_context.verify(plain_password, hashed_password)
 
-SECRET_KEY = os.getenv(
-    "SECRET_KEY",
-    "temporary-secret-key"
-)
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+if not SECRET_KEY:
+    raise RuntimeError(
+        "SECRET_KEY environment variable is required"
+    )
+
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
@@ -57,10 +60,18 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
         username = payload.get("sub")
 
         if username is None:
-            raise HTTPException(status_code=401, detail="Invalid token")
+            raise HTTPException(
+                status_code=401,
+                detail="Invalid token"
+            )
 
-        db = SessionLocal()
+    except JWTError:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid token"
+        )
 
+    with SessionLocal() as db:
         user = db.query(models.User).filter(
             models.User.username == username
         ).first()
@@ -68,13 +79,10 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
         if user is None:
             raise HTTPException(
                 status_code=401,
-                    detail="User not found"
-            )       
+                detail="User not found"
+            )
 
         return user
-
-    except Exception:
-        raise HTTPException(status_code=401, detail="Invalid token")
     
 def require_admin(
     current_user = Depends(get_current_user)

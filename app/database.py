@@ -8,7 +8,20 @@ DATABASE_URL = os.getenv(
     "postgresql://veronica@localhost:5433/stable_ops",
 )
 
-engine = create_engine(DATABASE_URL)
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgres://",
+        "postgresql://",
+        1
+    )
+
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True,
+    pool_size=2,
+    max_overflow=2,
+    pool_recycle=300
+)
 
 SessionLocal = sessionmaker(
     autocommit=False,
