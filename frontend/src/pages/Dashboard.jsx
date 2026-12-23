@@ -71,6 +71,11 @@ function Dashboard() {
 
             <Navigation />
 
+            <section className="estate-hero">
+                <div className="estate-copy"><span>THE STABLE OPS EXPERIENCE</span><h1>Your stable, simplified.</h1><p>Exceptional care. Seamless operations.</p></div>
+                <div className="estate-art" aria-hidden="true"><svg viewBox="0 0 360 160" fill="none"><path d="M0 120 Q90 60 180 110 T360 90 V160 H0Z" fill="#ffffff15"/><path d="M0 135 Q110 90 220 125 T360 110" stroke="#ffffff55" strokeWidth="2"/><path d="M160 118 V63 L226 20 L292 63 V118 M150 67 L226 15 L302 67 M210 118 V80 H242 V118 M174 76 H192 V94 H174Z M260 76 H278 V94 H260Z" stroke="#ffffffaa" strokeWidth="2"/><path d="M0 115 H145 M0 130 H145 M310 115 H360 M310 130 H360 M15 105 V145 M55 105 V145 M95 105 V145 M135 105 V145 M320 105 V145 M350 105 V145" stroke="#ffffff66" strokeWidth="2"/></svg></div>
+            </section>
+            <h2 className="section-title">Stable overview</h2>
             <div className="search-bar">
                 <FaSearch className="search-icon" />
 
@@ -103,8 +108,8 @@ function Dashboard() {
                 />
             </div>
 
-            <div className="card">
-                <h2>Recent Horses</h2>
+            <div className="card equine-roster">
+                <div className="section-heading"><h2>Your horses</h2><a href="/horses">View all →</a></div>
 
                 {filteredHorses.length === 0 ? (
                     <p>No horses found.</p>
@@ -112,7 +117,7 @@ function Dashboard() {
                     <ul>
                         {filteredHorses.map((horse) => (
                             <li key={horse.id}>
-                                <strong>{horse.name}</strong> – {horse.breed}
+                                <div className="horse-emblem"><GiHorseHead /></div><div><strong>{horse.name}</strong><span>{horse.breed}</span></div>
                             </li>
                         ))}
                     </ul>
@@ -120,7 +125,7 @@ function Dashboard() {
             </div>
 
             <div className="card">
-                <h2>Recent Tasks</h2>
+                <div className="section-heading"><h2>Recent tasks</h2><a href="/tasks">View all →</a></div>
 
                 {filteredTasks.length === 0 ? (
                     <p>No matching tasks found.</p>
