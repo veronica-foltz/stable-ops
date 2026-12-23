@@ -76,3 +76,24 @@ button:disabled {
 .login-container .guest-button{background:transparent;border:1px solid #64748b;color:#e2e8f0}
 .login-container .guest-button:hover{background:#334155}
 @media(max-width:480px){.login-container{padding:24px}}
+
+.login-shell{display:grid;grid-template-columns:1fr 1fr;max-width:1080px;min-height:580px;margin:clamp(20px,8vh,80px) auto;background:white;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px #1e3a8a12;width:calc(100% - 32px);box-sizing:border-box}
+.login-brand{position:relative;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(135deg,#1e3a8a,#3156a0);padding:44px;color:white;min-height:400px;box-sizing:border-box}
+.login-wordmark{font:italic 400 42px/1.1 Georgia,serif;letter-spacing:-1.5px}
+.login-kicker{font:600 10px/1.5 system-ui,sans-serif;letter-spacing:2.5px;margin-top:10px;color:#dbeafe}
+.login-brand-copy{position:relative;z-index:1;margin:auto 0;padding:44px 0 90px}
+.login-brand-copy h1{font:400 clamp(36px,5vw,60px)/1.1 Georgia,serif;color:white;margin:0 0 20px;letter-spacing:-1.5px}
+.login-brand-copy p{color:#dbeafe;font-size:15px}
+.login-estate{position:absolute;width:100%;bottom:0;right:0;opacity:.8}
+.login-shell .login-container{width:100%;max-width:none;margin:0;padding:clamp(24px,5vw,64px);border:0;border-radius:0;box-shadow:none;background:white;color:#1f2937;align-self:center}
+.login-container .login-kicker{color:#1e3a8a}
+.login-shell .login-container h2{font:400 38px/1.15 Georgia,serif;color:#1e3a8a;text-align:left;margin:12px 0}
+.login-intro,.login-note{color:#64748b;font-size:14px;line-height:1.6;margin:0 0 26px}
+.login-shell .login-container label{color:#1f2937;margin-bottom:8px}
+.login-shell .login-container input{margin-bottom:20px;min-height:46px}
+.login-shell .login-container button{background:#1e3a8a}
+.login-shell .login-container .guest-button{background:white;color:#1e3a8a;border:1px solid #1e3a8a;margin-top:12px}
+.login-shell .login-container .guest-button:hover{background:#e8eefc}
+.login-note{font-size:12px;text-align:center;margin:16px 0 0}
+.login-error{color:#991b1b;background:#fef2f2;padding:10px;margin-bottom:16px;border-radius:6px;font-size:13px}
+@media(max-width:720px){.login-shell{grid-template-columns:1fr;margin:16px auto}.login-brand{min-height:210px;padding:24px}.login-wordmark{font-size:30px}.login-brand-copy{padding:25px 0 0;margin:0}.login-brand-copy h1{font-size:34px;margin-bottom:8px}.login-brand-copy h1 br{display:none}.login-estate{width:65%;opacity:.35}.login-shell .login-container{padding:28px}.login-shell .login-container h2{font-size:32px}}
