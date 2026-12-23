@@ -1,0 +1,11 @@
+import {useState} from "react";
+const photos=[["Chestnut Arabian mare head.jpg","Joanna Pędzich-Opioła","2.0"],["Grey horse head - Comper 01.jpg","Tsaag Valren","by-sa/4.0"],["Chestnut horse head, all excited.jpg","Louis","by-sa/2.0"]];
+const url=(name)=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(name)+"?width=640";
+const key=(horse)=>"stableops-photo:"+ (localStorage.getItem("username")||"Guest")+":"+horse.id;
+export default function HorsePhoto({horse,editable=false}){
+ const [custom,setCustom]=useState(()=>localStorage.getItem(key(horse)));
+ const [failed,setFailed]=useState(false);
+ const [name,author,license]=photos[Math.abs(Number(horse.id)||0)%photos.length];
+ function upload(e){const file=e.target.files?.[0];if(!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5000000){alert("Choose a JPEG, PNG or WebP under 5 MB.");return;}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement("canvas");const scale=Math.min(1,800/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);const data=canvas.toDataURL("image/jpeg",.8);try{localStorage.setItem(key(horse),data);setCustom(data);setFailed(false);}catch{alert("Photo storage is full on this device.");}};img.onerror=()=>alert("Could not read image.");img.src=reader.result;};reader.readAsDataURL(file);}
+ return <figure className="horse-photo">{failed?<div className="photo-fallback">Horse profile</div>:<img src={custom||url(name)} alt={custom?horse.name:"Illustrative horse photograph"} loading="lazy" onError={()=>setFailed(true)}/>}<figcaption>{custom?"Your photo · this device only":<>Sample photo · <a href={"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(name)} target="_blank" rel="noreferrer">{author}</a> · <a href={"https://creativecommons.org/licenses/"+(license==="2.0"?"by/2.0":license)+"/"} target="_blank" rel="noreferrer">CC</a></>}{editable&&<label className="photo-upload">Change photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={upload}/></label>}</figcaption></figure>
+}
