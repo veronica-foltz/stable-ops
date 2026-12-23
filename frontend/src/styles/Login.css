@@ -67,3 +67,12 @@ button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
+.login-container{box-sizing:border-box;width:calc(100% - 32px);max-width:440px;margin:clamp(32px,12vh,110px) auto;padding:36px;background:#1f2937;color:#f8fafc;border:1px solid #334155;border-radius:14px;box-shadow:0 16px 48px #1e3a8a22;font-family:Inter,system-ui,sans-serif}
+.login-container h1{color:white;font-size:34px;font-weight:700;letter-spacing:-1px;margin:0 0 10px}
+.login-container h2{color:#cbd5e1;font-size:17px;font-weight:500}
+.login-container label{color:#e2e8f0;font-size:13px;font-weight:600}
+.login-container input{background:#fff;color:#1f2937;border:1px solid #cbd5e1;padding:12px;border-radius:8px;font:inherit}
+.login-container button{border-radius:8px;font-weight:600;min-height:44px}
+.login-container .guest-button{background:transparent;border:1px solid #64748b;color:#e2e8f0}
+.login-container .guest-button:hover{background:#334155}
+@media(max-width:480px){.login-container{padding:24px}}
