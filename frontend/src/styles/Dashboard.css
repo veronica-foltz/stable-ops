@@ -432,3 +432,29 @@ body{background:var(--background);color:var(--text)}
 .form-group input,.form-group select{border-radius:8px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--primary-light);outline-offset:3px}
 @media(max-width:700px){.dashboard{padding:16px 14px 40px}.header{padding:18px 16px}.header .logo{font-size:22px}.navigation{padding:0 6px;gap:0}.navigation a{padding:13px 10px;font-size:13px}.cards{grid-template-columns:1fr;gap:10px}.summary-card{min-height:70px;padding:16px}.card-number{font-size:30px}.card,.horse-card,.management-card{padding:18px}.dashboard h1{font-size:26px}}
+
+/* Editorial equestrian identity */
+.header{background:#1E3A8A;border-radius:0;padding:24px 30px}
+.header .logo{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-style:italic;font-size:36px;letter-spacing:-1.5px}
+.header .logo::after{font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:9px;letter-spacing:3px}
+.navigation{border-radius:0;margin-bottom:24px}
+.estate-hero{position:relative;overflow:hidden;display:flex;align-items:center;min-height:200px;background:linear-gradient(110deg,#1E3A8A,#3156a0);color:white;padding:36px;box-sizing:border-box;margin-bottom:32px;border-radius:8px}
+.estate-copy{position:relative;z-index:1;max-width:70%}
+.estate-copy>span{font-size:10px;letter-spacing:2.4px;color:#dbeafe}
+.dashboard .estate-copy h1{font:400 clamp(30px,4vw,48px)/1.15 Georgia,serif;color:white;margin:12px 0}
+.dashboard .estate-copy p{color:#dbeafe;text-align:left;font-size:15px}
+.estate-art{position:absolute;right:0;bottom:0;width:48%;pointer-events:none}
+.estate-art svg{display:block;width:100%}
+.dashboard .section-title,.dashboard .section-heading h2,.dashboard .page-heading h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:#1E3A8A;letter-spacing:-.5px}
+.dashboard .section-title{font-size:28px;margin:0 0 18px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dashboard .section-heading h2{font-size:26px;margin:0}
+.section-heading a{color:#1E3A8A;font-size:13px;text-decoration:none;font-weight:600;white-space:nowrap}
+.summary-card{border-radius:6px;border-bottom:3px solid #3B82F6}
+.equine-roster ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.equine-roster li,.equine-roster li:last-child{display:flex;align-items:center;gap:16px;border:1px solid #E5E7EB;border-radius:6px;padding:14px;background:#F3F6FB}
+.horse-emblem{display:grid;place-items:center;flex:0 0 56px;height:56px;background:#1E3A8A;color:white;border-radius:50%;font-size:30px}
+.equine-roster li strong{font:400 22px Georgia,serif;display:block}
+.equine-roster li span{display:block;font-size:13px;margin-top:4px}
+.horse-card h2{font-family:Georgia,serif;font-weight:400;font-size:25px}
+@media(max-width:700px){.estate-hero{padding:24px;min-height:190px}.estate-copy{max-width:100%}.estate-art{opacity:.35;width:75%}.header .logo{font-size:29px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.summary-card{display:flex;flex-direction:column;align-items:flex-start;padding:10px;gap:5px}.summary-icon{width:30px;height:30px;font-size:15px}.summary-card h2{font-size:11px}.card-number{font-size:25px}}
