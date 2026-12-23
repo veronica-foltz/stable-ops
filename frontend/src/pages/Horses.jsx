@@ -1,3 +1,4 @@
+import HorsePhoto from "../components/HorsePhoto";
 import { useEffect, useState } from "react";
 import api from "../services/api";
 
@@ -176,7 +177,7 @@ function Horses() {
                 <div className="horse-grid">
                     {filteredHorses.map((horse) => (
                         <div className="horse-card" key={horse.id}>
-                            <h2>{horse.name}</h2>
+                            <HorsePhoto horse={horse} editable /><h2>{horse.name}</h2>
                             <p>{horse.breed}</p>
 
                             <div className="card-actions">
