@@ -1,3 +1,4 @@
+import HorsePhoto from "../components/HorsePhoto";
 import { useEffect, useState } from "react";
 import api from "../services/api";
 
@@ -117,7 +118,7 @@ function Dashboard() {
                     <ul>
                         {filteredHorses.map((horse) => (
                             <li key={horse.id}>
-                                <div className="horse-emblem"><GiHorseHead /></div><div><strong>{horse.name}</strong><span>{horse.breed}</span></div>
+                                <HorsePhoto horse={horse} /><div><strong>{horse.name}</strong><span>{horse.breed}</span></div>
                             </li>
                         ))}
                     </ul>
